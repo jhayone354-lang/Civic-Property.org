@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Case Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f7;color:#202b38;font-family:Arial,sans-serif}
+header{background:#14243a;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h2{font-family:Georgia;margin:0}
+button{cursor:pointer}
+.lang button{padding:9px 14px;border:1px solid #aaa;border-radius:5px}
+.lang button.active{background:#c5a46d;color:#14243a}
+.banner{background:#fff0d0;color:#76500d;text-align:center;padding:10px;font-weight:bold;font-size:12px}
+main{max-width:1150px;margin:25px auto;padding:15px}
+.panel{background:white;padding:20px;border:1px solid #ddd;border-radius:9px;margin-bottom:18px}
+h1,h2,h3{font-family:Georgia;color:#14243a}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:18px}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:5px;margin:8px 0}
+.client-list{max-height:600px;overflow:auto}
+.client{display:flex;justify-content:space-between;width:100%;padding:11px;margin:4px 0;background:#f4f6f8;border:1px solid transparent;border-radius:5px;text-align:left}
+.client:hover{background:#e8eef4;border-color:#b8c9d8}
+.featured{background:#fbf5e9;border-color:#c5a46d;font-weight:bold}
+.client small{color:#687789}
+.notice{background:#faf6ed;padding:12px;border-left:3px solid #c5a46d;font-size:13px;margin:15px 0}
+.hidden{display:none!important}
+.formbox{max-width:400px;margin:20px auto;padding:20px;background:#f8f9fa;border:1px solid #ddd;border-radius:7px}
+.primary{background:#244b70;color:white;border:0;padding:12px 20px;border-radius:5px;margin-top:12px}
+.error{color:#b32626;font-weight:bold}
+.success{color:green}
+.profile{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.profile img{width:125px;height:125px;object-fit:cover;border-radius:7px}
+.spouse{width:100px!important;height:100px!important}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.gallery img{width:100%;height:170px;object-fit:contain;background:#eee}
+figure{margin:0;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+figcaption{padding:9px;font-size:13px}
+.payment{background:#fff9eb;padding:16px;border:1px solid #e3d2a9;margin-top:20px}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h2>§ PROPERTY CASE PORTAL</h2>
+<small id="subtitle">Legal information interface</small>
+</div>
+<div class="lang">
+<button id="enBtn" class="active" onclick="changeLanguage('en')">English</button>
+<button id="deBtn" onclick="changeLanguage('de')">Deutsch</button>
+</div>
+</header>
+<div class="banner" id="banner">
+THIS IS AN OFFICIAL LEGAL AND GOVERNMENT WEBSITE
+</div>
+<main>
+<section class="panel">
+<h1 id="heading">Client Property Case Register</h1>
+<p id="description">Browse the sample client directory and case records.</p>
+<p><b>78</b> <span id="records">Sample records</span></p>
+</section>
+<div class="layout">
+<section class="panel">
+<h2 id="directory">Client Directory</h2>
+<input
+id="search"
+type="search"
+placeholder="Type a name to search (e.g. der)..."
+oninput="searchClients()"
+>
+<p id="hint" style="font-size:12px;color:#777">
+Type any part of a name to find a client.
+</p>
+<div id="clientList" class="client-list"></div>
+<div class="notice" id="directoryNotice">
+All names and records are list of properties seized.
+</div>
+</section>
+<section class="panel">
+<div id="welcome">
+<h2 id="selectTitle">Select a client record</h2>
+<p id="selectDescription">
+Choose a name from the directory to continue.
+</p>
+</div>
+<div id="login" class="hidden">
+<h2 id="loginTitle">Client Record Access</h2>
+<p id="loginDescription">Enter access credentials.</p>
+<div class="formbox">
+<label id="credentialLabel">Password</label>
+<input
+id="credential"
+type="password"
+placeholder="Enter password"
+autocomplete="off"
+>
+<button class="primary" onclick="checkLogin()" id="continue">
+Continue
+</button>
+<p id="message" aria-live="polite"></p>
+<small id="loginNote">
+external account is verified here.
+</small>
+</div>
+</div>
+<div id="details" class="hidden">
+<div class="profile">
+<img src="https://i.ibb.co/tnfjFB7/IMG-5974.jpg" alt="Sample client">
+<div>
+<h2>Derrick Henry</h2>
+<p id="clientStatus">Sample client file · Case record</p>
+<p class="success" id="accepted">PIN accepted</p>
+</div>
+<div>
+<img class="spouse" src="https://i.ibb.co/LDpkbns6/IMG-5975.jpg" alt="Sample spouse">
+<p>Mrs Derrick</p>
+</div>
+</div>
+<div class="notice" id="imageNotice">
+User-supplied sample images. This page verify ownership, seizure and legal status.
+</div>
+<h3 id="materials">Sample Property / Case Materials</h3>
+<div class="gallery">
+<figure>
+<img src="https://i.ibb.co/fbVsMGJ/3-BE2-A563-053-D-47-DA-830-D-96-F9-A97-B69-C2.png" alt="Sample 1">
+<figcaption id="item1">Sample item 1</figcaption>
+</figure>
+<figure>
+<img src="https://i.ibb.co/S7NJMkXd/4-B288469-D1-F1-4222-90-E3-36-F43-F2-B7-FD3.png" alt="Sample 2">
+<figcaption id="item2">Sample item 2</figcaption>
+</figure>
+<figure>
+<img src="https://i.ibb.co/b5sJtLBz/IMG-5981.jpg" alt="Sample 3">
+<figcaption id="item3">Sample item 3</figcaption>
+</figure>
+<figure>
+<img src="https://i.ibb.co/fdcKhQDD/IMG-5982.jpg" alt="Sample 4">
+<figcaption id="item4">Sample item 4</figcaption>
+</figure>
+</div>
+<div class="payment">
+<h3 id="feeTitle">Fee Information</h3>
+<p id="feeDescription">
+amount: $100 (you need to pay the sum of $100 so you dont lose access to your property).
+you need to pay before 22 Wednesday time 2 PM.
+independently with a licensed lawyer.
+</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer id="footer">
+Placeholder directory · No official legal status
+</footer>
+<script>
+const names = [
+"Olivia Bennett","Noah Carter","Amelia Brooks","Liam Foster",
+"Sophia Reed","Mason Hayes","Isabella Price","Ethan Ward",
+"Mia Collins","Lucas Perry","Charlotte Ross","James Cooper",
+"Ava Morgan","Benjamin Gray","Harper Bell","Elijah Murphy",
+"Evelyn Cook","Henry Bailey","Abigail Rivera","Alexander Cox",
+"Emily Howard","Daniel Hughes","Ella Kelly","Matthew Sanders",
+"Scarlett Long","Michael Patterson","Grace Flores","Sebastian Powell",
+"Chloe Butler","Jack Simmons","Lily Bryant","Owen Russell",
+"Aria Griffin","Samuel Diaz","Nora Hayes","David Jenkins",
+"Zoey Perry","Joseph Coleman","Hannah Barnes","Carter Fisher",
+"Addison Henderson","Wyatt Coleman","Layla Washington","John Peterson",
+"Riley Alexander","Gabriel Ramirez","Ellie James","Julian Watson",
+"Stella Brooks","Isaac Bennett","Violet Wood","Anthony Gray",
+"Lucy Jenkins","Dylan Howard","Aurora Ross","Levi Powell",
+"Penelope Ward","Caleb Cox","Paisley Rivera","Nathan Bell",
+"Madison Murphy","Aaron Price","Claire Foster","Thomas Collins",
+"Bella Sanders","Christopher Reed","Audrey Long","Joshua Butler",
+"Skylar Morgan","Andrew Hughes","Naomi Fisher","Charles Bryant",
+"Elena Simmons","Ryan Patterson","Derrick Henry","Sophie Coleman",
+"Miles Diaz","Eva Russell"
+];
+let language = "en";
+let selectedClient = "";
+const translations = {
+en:{
+subtitle:"Legal information interface",
+banner:"NOT AN OFFICIAL LEGAL OR GOVERNMENT WEBSITE",
+heading:"Client Property Case Register",
+description:"Browse the sample client directory and case records.",
+records:"Sample records",
+directory:"Client Directory",
+placeholder:"Type a name to search (e.g. der)...",
+hint:"Type any part of a name to find a client.",
+directoryNotice:"All names and records are placeholder entries.",
+selectTitle:"Select a client record",
+selectDescription:"Choose a name from the directory to continue.",
+loginTitle:"Client Record Access",
+loginDescription:"Enter access credentials.",
+password:"Password",
+pin:"4-digit PIN",
+continue:"Continue",
+loginNote:"No external account is verified here.",
+wrong:"Wrong password. Access denied.",
+wrongPin:"Incorrect PIN. Try again.",
+accepted:"PIN accepted",
+clientStatus:"Sample client file · Case record",
+imageNotice:"User-supplied sample images. This page does not verify ownership, seizure or legal status.",
+materials:"Sample Property / Case Materials",
+feeTitle:"Fee Information",
+feeDescription:"Reference amount: $100. This is not an invoice or legal payment demand. Verify any actual fee independently with a licensed lawyer or relevant court.",
+footer:"Placeholder directory · No official legal status",
+file:"CASE FILE",
+featured:"FEATURED CASE",
+item:"Sample item"
+},
+de:{
+subtitle:"Juristische Informationsoberfläche",
+banner:"KEINE OFFIZIELLE ANWALTS- ODER BEHÖRDENWEBSITE",
+heading:"Register der Mandanten- und Immobilienakten",
+description:"Durchsuchen Sie das Beispiel-Mandantenverzeichnis und die Fallakten.",
+records:"Beispielakten",
+directory:"Mandantenverzeichnis",
+placeholder:"Namen suchen (z. B. der)...",
+hint:"Geben Sie einen Teil eines Namens ein, um einen Mandanten zu finden.",
+directoryNotice:"Alle Namen und Akten sind Platzhalterdaten.",
+selectTitle:"Mandantenakte auswählen",
+selectDescription:"Wählen Sie einen Namen aus dem Verzeichnis.",
+loginTitle:"Zugang zur Mandantenakte",
+loginDescription:"Geben Sie die Zugangsdaten ein.",
+password:"Passwort",
+pin:"4-stellige PIN",
+continue:"Weiter",
+loginNote:"Es wird kein externes Konto überprüft.",
+wrong:"Falsches Passwort. Zugriff verweigert.",
+wrongPin:"Falsche PIN. Bitte erneut versuchen.",
+accepted:"PIN akzeptiert",
+clientStatus:"Beispiel-Mandantenakte · Eintrag",
+imageNotice:"Vom Nutzer bereitgestellte Beispielbilder. Diese Seite bestätigt weder Eigentum noch Beschlagnahme oder Rechtsstatus.",
+materials:"Beispielhafte Immobilien- und Fallunterlagen",
+feeTitle:"Gebühreninformation",
+feeDescription:"Referenzbetrag: 100 $. Dies ist keine Rechnung oder rechtliche Zahlungsaufforderung. Überprüfen Sie tatsächliche Gebühren unabhängig bei einem zugelassenen Anwalt oder Gericht.",
+footer:"Platzhalterverzeichnis · Kein offizieller Rechtsstatus",
+file:"AKTE",
+featured:"HAUPTAKTE",
+item:"Beispielobjekt"
+}
+};
+function renderNames(query=""){
+const list=document.getElementById("clientList");
+list.innerHTML="";
+const matches=names.filter(name=>
+name.toLowerCase().includes(query.toLowerCase().trim())
+);
+if(matches.length===0){
+list.textContent=language==="en"
+?"No matching names found."
+:"Keine passenden Namen gefunden.";
+return;
+}
+matches.forEach(name=>{
+const button=document.createElement("button");
+button.className="client"+(name==="Derrick Henry"?" featured":"");
+const title=document.createElement("span");
+title.textContent=name;
+const label=document.createElement("small");
+label.textContent=name==="Derrick Henry"
+?translations[language].featured
+:translations[language].file;
+button.append(title,label);
+button.onclick=()=>selectClient(name);
+list.appendChild(button);
+});
+}
+function searchClients(){
+renderNames(document.getElementById("search").value);
+}
+function changeLanguage(lang){
+language=lang;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.getElementById("enBtn").classList.toggle("active",lang==="en");
+document.getElementById("deBtn").classList.toggle("active",lang==="de");
+document.getElementById("subtitle").textContent=t.subtitle;
+document.getElementById("banner").textContent=t.banner;
+document.getElementById("heading").textContent=t.heading;
+document.getElementById("description").textContent=t.description;
+document.getElementById("records").textContent=t.records;
+document.getElementById("directory").textContent=t.directory;
+document.getElementById("search").placeholder=t.placeholder;
+document.getElementById("hint").textContent=t.hint;
+document.getElementById("directoryNotice").textContent=t.directoryNotice;
+document.getElementById("selectTitle").textContent=t.selectTitle;
+document.getElementById("selectDescription").textContent=t.selectDescription;
+document.getElementById("loginTitle").textContent=selectedClient==="Derrick Henry"?"Derrick Henry":t.loginTitle;
+document.getElementById("loginDescription").textContent=t.loginDescription;
+document.getElementById("credentialLabel").textContent=selectedClient==="Derrick Henry"?t.pin:t.password;
+document.getElementById("continue").textContent=t.continue;
+document.getElementById("loginNote").textContent=t.loginNote;
+document.getElementById("accepted").textContent=t.accepted;
+document.getElementById("clientStatus").textContent=t.clientStatus;
+document.getElementById("imageNotice").textContent=t.imageNotice;
+document.getElementById("materials").textContent=t.materials;
+document.getElementById("feeTitle").textContent=t.feeTitle;
+document.getElementById("feeDescription").textContent=t.feeDescription;
+document.getElementById("footer").textContent=t.footer;
+for(let i=1;i<=4;i++){
+document.getElementById("item"+i).textContent=t.item+" "+i;
+}
+renderNames(document.getElementById("search").value);
+}
+function selectClient(name){
+selectedClient=name;
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("details").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("credential").value="";
+document.getElementById("message").textContent="";
+document.getElementById("credential").maxLength=
+name==="Derrick Henry"?4:32;
+document.getElementById("credentialLabel").textContent=
+name==="Derrick Henry"
+?translations[language].pin
+:translations[language].password;
+document.getElementById("loginTitle").textContent=
+name==="Derrick Henry"?"Derrick Henry":translations[language].loginTitle;
+}
+function checkLogin(){
+const value=document.getElementById("credential").value;
+const message=document.getElementById("message");
+if(selectedClient==="Derrick Henry" && value==="9260"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("details").classList.remove("hidden");
+return;
+}
+message.className="error";
+message.textContent=selectedClient==="Derrick Henry"
+?translations[language].wrongPin
+:translations[language].wrong;
+}
+document.getElementById("credential").addEventListener("keydown",function(e){
+if(e.key==="Enter")checkLogin();
+});
+renderNames();
+</script>
+</body>
+</html>
